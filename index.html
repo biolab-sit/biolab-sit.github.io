@@ -378,13 +378,23 @@
     70%{box-shadow:0 8px 20px rgba(13,148,136,.3),0 0 0 13px rgba(20,184,166,0)}
     100%{box-shadow:0 8px 20px rgba(13,148,136,.3),0 0 0 0 rgba(20,184,166,0)}
   }
+  .sim-cursor{position:absolute;inset:0;pointer-events:none}
   .sim-finger{
-    position:absolute;top:-36px;left:10px;width:24px;height:24px;
-    pointer-events:none;animation:taptap 1.5s ease-in-out infinite;
-    filter:drop-shadow(0 4px 10px rgba(14,27,44,.3));
+    position:absolute;top:-7px;left:5px;width:26px;height:26px;
+    animation:taptap 1.5s ease-in-out infinite;
+    filter:drop-shadow(0 3px 6px rgba(14,27,44,.35));
   }
-  .sim-finger svg{width:100%;height:100%;display:block}
-  @keyframes taptap{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  .sim-finger svg{width:100%;height:100%;display:block;transform:rotate(180deg)}
+  .sim-ripple{
+    position:absolute;top:12px;left:11px;width:14px;height:14px;border-radius:50%;
+    border:2.5px solid rgba(13,148,136,.65);
+    animation:ripple 1.5s ease-out infinite;
+  }
+  @keyframes ripple{0%{transform:scale(.3);opacity:0}25%{opacity:.9}100%{transform:scale(2.2);opacity:0}}
+  @keyframes taptap{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .cal-ring{transform-box:fill-box;transform-origin:center}
+  .sim-g.on .cal-ring{animation:calRing 1.8s ease-out infinite}
+  @keyframes calRing{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.6);opacity:0}}
   .sim-hint{
     margin-top:4px;font-size:12.5px;font-weight:600;color:#0f5e59;
     background:rgba(45,212,191,.16);border:1px solid rgba(20,184,166,.35);
@@ -985,30 +995,48 @@
                   <!-- шаг 6: калибровочная кривая -->
                   <g class="sim-g">
                     <g stroke="#e1ebea" stroke-width="1">
-                      <line x1="64" y1="120" x2="322" y2="120"/>
-                      <line x1="64" y1="90" x2="322" y2="90"/>
-                      <line x1="64" y1="60" x2="322" y2="60"/>
-                      <line x1="120" y1="150" x2="120" y2="30"/>
-                      <line x1="176" y1="150" x2="176" y2="30"/>
-                      <line x1="232" y1="150" x2="232" y2="30"/>
-                      <line x1="288" y1="150" x2="288" y2="30"/>
+                      <line x1="64" y1="120" x2="326" y2="120"/>
+                      <line x1="64" y1="90" x2="326" y2="90"/>
+                      <line x1="64" y1="60" x2="326" y2="60"/>
+                      <line x1="116" y1="150" x2="116" y2="30"/>
+                      <line x1="168" y1="150" x2="168" y2="30"/>
+                      <line x1="220" y1="150" x2="220" y2="30"/>
+                      <line x1="272" y1="150" x2="272" y2="30"/>
+                      <line x1="324" y1="150" x2="324" y2="30"/>
                     </g>
-                    <line x1="64" y1="150" x2="326" y2="150" stroke="#33465a" stroke-width="1.5"/>
-                    <line x1="64" y1="150" x2="64" y2="26" stroke="#33465a" stroke-width="1.5"/>
-                    <line class="cal-line" x1="80" y1="138" x2="300" y2="42" stroke="#0d9488" stroke-width="2.5" pathLength="100"/>
-                    <circle class="cal-pt" cx="96" cy="127" r="5" fill="#0d9488"/>
-                    <circle class="cal-pt" cx="152" cy="112" r="5" fill="#0d9488" style="transition-delay:.15s"/>
-                    <circle class="cal-pt" cx="208" cy="78" r="5" fill="#0d9488" style="transition-delay:.3s"/>
-                    <circle class="cal-pt" cx="264" cy="64" r="5" fill="#0d9488" style="transition-delay:.45s"/>
-                    <circle class="cal-pt" cx="304" cy="36" r="5" fill="#0d9488" style="transition-delay:.6s"/>
+                    <line x1="64" y1="150" x2="332" y2="150" stroke="#33465a" stroke-width="1.5"/>
+                    <line x1="64" y1="150" x2="64" y2="24" stroke="#33465a" stroke-width="1.5"/>
+                    <g font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#8aa39b" text-anchor="middle">
+                      <text x="116" y="163">2</text>
+                      <text x="168" y="163">4</text>
+                      <text x="220" y="163">6</text>
+                      <text x="272" y="163">8</text>
+                      <text x="324" y="163">10</text>
+                    </g>
+                    <g font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#8aa39b" text-anchor="end">
+                      <text x="57" y="123.5">0.25</text>
+                      <text x="57" y="93.5">0.5</text>
+                      <text x="57" y="63.5">0.75</text>
+                    </g>
+                    <text x="326" y="177" text-anchor="end" font-size="11" fill="#5f7183" font-family="Inter,Arial,sans-serif">белок, мкг</text>
+                    <text x="26" y="90" font-size="11" fill="#5f7183" font-family="Inter,Arial,sans-serif" transform="rotate(-90 26 90)" text-anchor="middle">поглощение</text>
+                    <line class="cal-line" x1="72" y1="147" x2="316" y2="50" stroke="#0d9488" stroke-width="2.5" pathLength="100"/>
+                    <circle class="cal-pt" cx="116" cy="126" r="5" fill="#0d9488"/>
+                    <circle class="cal-pt" cx="168" cy="111" r="5" fill="#0d9488" style="transition-delay:.15s"/>
+                    <circle class="cal-pt" cx="220" cy="87" r="5" fill="#0d9488" style="transition-delay:.3s"/>
+                    <circle class="cal-pt" cx="272" cy="68" r="5" fill="#0d9488" style="transition-delay:.45s"/>
+                    <circle class="cal-pt" cx="324" cy="44" r="5" fill="#0d9488" style="transition-delay:.6s"/>
                     <g class="cal-unk">
-                      <line x1="64" y1="91" x2="188" y2="91" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
-                      <line x1="188" y1="91" x2="188" y2="150" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
-                      <circle cx="188" cy="91" r="6.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
-                      <text x="198" y="86" font-size="11.5" font-weight="700" fill="#92400e" font-family="Inter,Arial,sans-serif">проба №3</text>
+                      <line id="calGy" x1="64" y1="100" x2="191" y2="100" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      <line id="calGx" x1="191" y1="100" x2="191" y2="150" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      <circle id="calRing" class="cal-ring" cx="191" cy="100" r="7" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                      <circle id="calUk" cx="191" cy="100" r="6.5" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+                      <text id="calLbl" x="202" y="93" font-size="12" font-weight="700" fill="#92400e" font-family="Inter,Arial,sans-serif">проба №3</text>
+                      <line id="calTxM" x1="185" y1="150" x2="197" y2="150" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                      <text id="calTx" x="191" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e" font-family="Inter,Arial,sans-serif">4.9 мкг</text>
+                      <line id="calTyM" x1="64" y1="94" x2="64" y2="106" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                      <text id="calTy" x="57" y="103.5" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter,Arial,sans-serif">0.42</text>
                     </g>
-                    <text x="194" y="172" text-anchor="middle" font-size="11" fill="#5f7183" font-family="Inter,Arial,sans-serif">белок стандарта, мкг</text>
-                    <text x="30" y="90" font-size="11" fill="#5f7183" font-family="Inter,Arial,sans-serif" transform="rotate(-90 30 90)" text-anchor="middle">поглощение</text>
                   </g>
 
                   <!-- шаг 7: журнал -->
@@ -1024,7 +1052,7 @@
                     <g class="anim-row anim-r2" font-family="Inter,Arial,sans-serif" font-size="12" fill="#33465a">
                       <text x="63" y="86" font-weight="600" fill="#0e1b2c">№3</text>
                       <text id="simJ1" x="140" y="86">0.42</text>
-                      <text id="simJ2" x="232" y="86">4.2 мкг</text>
+                      <text id="simJ2" x="232" y="86">4.9 мкг</text>
                     </g>
                     <g class="anim-row anim-r3" font-family="Inter,Arial,sans-serif" font-size="12" fill="#33465a">
                       <text x="63" y="106" font-weight="600" fill="#0e1b2c">№4</text>
@@ -1038,7 +1066,7 @@
                     </g>
                     <line x1="61" y1="134" x2="299" y2="134" stroke="#e1ebea" stroke-width="1.5"/>
                     <g class="anim-row anim-r5">
-                      <text id="simJ3" x="63" y="150" font-size="12" font-weight="700" fill="#0f766e" font-family="Inter,Arial,sans-serif">вывод: белок — 4.2 мкг/мл</text>
+                      <text id="simJ3" x="63" y="150" font-size="12" font-weight="700" fill="#0f766e" font-family="Inter,Arial,sans-serif">вывод: белок — 4.9 мкг/мл</text>
                     </g>
                   </g>
                 </svg>
@@ -1046,14 +1074,14 @@
               </div>
               <div class="sim-reads">
                 <div class="read">
-                  <span>Поглощение · 595 нм</span>
-                  <strong>—</strong>
+                  <span id="simReadLbl">Приготовлено</span>
+                  <strong>12 мл буфера</strong>
                 </div>
                 <div class="read">
                   <span>Расход на серию</span>
                   <strong>буфер 12 мл · BSA 1.2 мг · краситель 9.6 мл</strong>
                 </div>
-                <button class="sim-btn pulse" type="button"><span class="sim-finger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.2l3.7-3.7 2.2 5 2.7-1.2-2.2-5h5.2z" fill="#0e1b2c" stroke="#fff" stroke-width="1.3"/></svg></span><span class="sim-label">Далее →</span></button>
+                <button class="sim-btn pulse" type="button"><span class="sim-cursor" aria-hidden="true"><span class="sim-ripple"></span><span class="sim-finger"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.2l3.7-3.7 2.2 5 2.7-1.2-2.2-5h5.2z" fill="#fff" stroke="#0e1b2c" stroke-width="1.4" stroke-linejoin="round"/></svg></span></span><span class="sim-label">Далее →</span></button>
               </div>
             </div>
           </div>
@@ -1378,6 +1406,25 @@
   var simJ2 = document.getElementById('simJ2');
   var simJ3 = document.getElementById('simJ3');
   var simLabel = document.querySelector('.sim-label');
+  var simReadLbl = document.getElementById('simReadLbl');
+  var calUk = document.getElementById('calUk');
+  var calRing = document.getElementById('calRing');
+  var calGx = document.getElementById('calGx');
+  var calGy = document.getElementById('calGy');
+  var calLbl = document.getElementById('calLbl');
+  var calTx = document.getElementById('calTx');
+  var calTy = document.getElementById('calTy');
+  var calTxM = document.getElementById('calTxM');
+  var calTyM = document.getElementById('calTyM');
+  var simLabels = [
+    'Приготовлено',
+    'Разведения',
+    'Внесено',
+    'Термостат',
+    'Поглощение · 595 нм',
+    'Проба №3',
+    'Результат'
+  ];
   var simHints = [
     'Приготовьте фосфатный буфер, pH 7.4',
     'Разведите стандарт BSA в 5 пробирках',
@@ -1390,6 +1437,8 @@
   if (simBtn && simStepsEls.length === 7){
     var simCur = 0;
     var simTimerInt = null;
+    var simV = '0.42';
+    var simMu = '4.9';
     function simStopTimer(){
       if (simTimerInt){ clearInterval(simTimerInt); simTimerInt = null; }
     }
@@ -1409,26 +1458,51 @@
       if (simRead) simRead.textContent = v;
       if (simDispEl) simDispEl.textContent = v;
     }
+    function simReadValue(){
+      if (simCur === 4) return simV;
+      if (simCur === 5) return simV + ' → ' + simMu + ' мкг';
+      if (simCur === 6) return simMu + ' мкг/мл';
+      return ['12 мл буфера', '1:1 → 1:16', '200 мкл × 12', '37 °C · 10 мин'][simCur];
+    }
+    function simCal(v){
+      var mu = v / 0.086;
+      var x = Math.round(64 + 26 * mu);
+      var y = Math.round(150 - 120 * v);
+      if (calUk){ calUk.setAttribute('cx', x); calUk.setAttribute('cy', y); }
+      if (calRing){ calRing.setAttribute('cx', x); calRing.setAttribute('cy', y); }
+      if (calGx){ calGx.setAttribute('x1', x); calGx.setAttribute('x2', x); calGx.setAttribute('y1', y); }
+      if (calGy){ calGy.setAttribute('x2', x); calGy.setAttribute('y1', y); calGy.setAttribute('y2', y); }
+      if (calLbl){ calLbl.setAttribute('x', x + 11); calLbl.setAttribute('y', y - 7); }
+      if (calTxM){ calTxM.setAttribute('x1', x - 6); calTxM.setAttribute('x2', x + 6); }
+      if (calTyM){ calTyM.setAttribute('y1', y - 6); calTyM.setAttribute('y2', y + 6); }
+      if (calTx){ calTx.setAttribute('x', x); calTx.textContent = mu.toFixed(1) + ' мкг'; }
+      if (calTy){ calTy.setAttribute('y', y + 3.5); calTy.textContent = v; }
+    }
     function simRender(){
       simTag.textContent = 'шаг ' + (simCur + 1) + ' из 7';
       simHint.textContent = simHints[simCur];
       simLabel.textContent = simCur === 6 ? 'Начать заново' : 'Далее →';
+      if (simReadLbl) simReadLbl.textContent = simLabels[simCur];
+      if (simRead) simRead.textContent = simReadValue();
       for (var i = 0; i < simG.length; i++) simG[i].classList.toggle('on', i === simCur);
     }
     simBtn.addEventListener('click', function(){
       if (simBtn.classList.contains('pulse')){
         simBtn.classList.remove('pulse');
-        var simF = simBtn.querySelector('.sim-finger');
+        var simF = simBtn.querySelector('.sim-cursor');
         if (simF) simF.remove();
       }
       if (simCur === 6){
         simStopTimer();
         for (var i = 0; i < 7; i++) simStepsEls[i].className = 's';
         simCur = 0;
+        simV = '0.42';
+        simMu = '4.9';
         simSetRead('—');
+        simCal('0.42');
         if (simJ1) simJ1.textContent = '0.42';
-        if (simJ2) simJ2.textContent = '4.2 мкг';
-        if (simJ3) simJ3.textContent = 'вывод: белок — 4.2 мкг/мл';
+        if (simJ2) simJ2.textContent = '4.9 мкг';
+        if (simJ3) simJ3.textContent = 'вывод: белок — 4.9 мкг/мл';
       } else {
         simStepsEls[simCur].className = 's done';
         simCur++;
@@ -1436,15 +1510,19 @@
         if (simCur === 3) simStartTimer(); else simStopTimer();
         if (simCur === 4){
           var v = (0.35 + Math.random() * 0.2).toFixed(2);
+          simV = v;
+          simMu = (v / 0.086).toFixed(1);
           simSetRead(v);
+          simCal(v);
           if (simJ1) simJ1.textContent = v;
-          if (simJ2) simJ2.textContent = (v * 10).toFixed(1) + ' мкг';
-          if (simJ3) simJ3.textContent = 'вывод: белок — ' + (v * 10).toFixed(1) + ' мкг/мл';
+          if (simJ2) simJ2.textContent = simMu + ' мкг';
+          if (simJ3) simJ3.textContent = 'вывод: белок — ' + simMu + ' мкг/мл';
         }
       }
       simRender();
     });
     simRender();
+    simCal(simV);
   }
 
   /* колба: взболтать по клику */
