@@ -275,6 +275,116 @@
   .step h3{font-size:1.08rem;margin:14px 0 8px}
   .step p{color:var(--muted);font-size:.94rem;margin:0}
 
+  /* ============ макеты интерфейса ============ */
+  .mockups{display:grid;gap:26px}
+  .mock{
+    background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 16px 38px rgba(14,27,44,.09);
+    transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .mock:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(14,27,44,.13)}
+  .mock-bar{
+    display:flex;align-items:center;gap:12px;padding:11px 16px;
+    background:#f2f7f6;border-bottom:1px solid var(--line);
+  }
+  .mock-dots{display:flex;gap:6px;flex:0 0 auto}
+  .mock-dots i{width:10px;height:10px;border-radius:50%;background:#d7e4e1}
+  .mock-dots i:nth-child(1){background:#f5b9ac}
+  .mock-dots i:nth-child(2){background:#f3d9a2}
+  .mock-dots i:nth-child(3){background:#b8e3da}
+  .mock-url{
+    flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:5px 12px;
+  }
+  .mock-tag{
+    flex:0 0 auto;font-size:11.5px;font-weight:700;color:#fff;
+    background:var(--teal);border-radius:999px;padding:4px 11px;letter-spacing:.02em;
+  }
+  .mock-tag.ok{background:#0d9488}
+  .mock-body{padding:18px 20px 20px}
+
+  /* экран симулятора */
+  .sim{display:grid;grid-template-columns:215px 1fr;gap:20px}
+  .sim-steps{display:grid;gap:7px;align-content:start}
+  .sim-steps .s{
+    display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);
+    padding:8px 11px;border-radius:10px;border:1px solid transparent;line-height:1.35;
+  }
+  .sim-steps .s::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:#d7e4e1}
+  .sim-steps .s.done{color:var(--ink-2)}
+  .sim-steps .s.done::before{content:"✓";flex-basis:auto;width:auto;background:none;color:var(--teal);font-weight:800}
+  .sim-steps .s.now{
+    background:rgba(13,148,136,.08);border-color:rgba(20,184,166,.35);
+    color:var(--ink);font-weight:600;
+  }
+  .sim-steps .s.now::before{background:var(--teal-2);box-shadow:0 0 0 4px rgba(20,184,166,.16)}
+  .sim-main{display:grid;gap:14px;align-content:start}
+  .sim-stage{
+    position:relative;border-radius:12px;padding:18px;
+    background:radial-gradient(rgba(13,148,136,.07) 1.5px,transparent 1.5px) 0 0/22px 22px,#f6faf9;
+    border:1px solid var(--line);display:grid;justify-items:center;
+  }
+  .sim-svg{width:min(430px,100%);height:auto}
+  .sim-hint{
+    margin-top:4px;font-size:12.5px;font-weight:600;color:#0f5e59;
+    background:rgba(45,212,191,.16);border:1px solid rgba(20,184,166,.35);
+    padding:7px 14px;border-radius:999px;text-align:center;
+  }
+  .sim-reads{display:grid;gap:10px;grid-template-columns:1fr 1.5fr auto;align-items:stretch}
+  .read{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 14px;
+    display:grid;gap:3px;align-content:center;
+  }
+  .read span{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+  .read strong{font-size:15px;color:var(--ink);font-weight:700}
+  .sim-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:0 22px;border-radius:11px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,#14b8a6,#0d9488);color:#03201d;
+    font-family:var(--font-head);font-weight:700;font-size:14px;
+    box-shadow:0 8px 20px rgba(13,148,136,.3);transition:transform .16s,box-shadow .16s;
+  }
+  .sim-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(13,148,136,.38)}
+  .sim-btn:active{transform:none}
+
+  /* экран планировщика */
+  .plan{width:100%;border-collapse:collapse;font-size:13.5px}
+  .plan th{
+    text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted);font-weight:700;padding:7px 10px;border-bottom:1px solid var(--line);
+  }
+  .plan td{padding:10px;border-bottom:1px solid #eef4f2;color:var(--ink-2)}
+  .plan td:first-child{color:var(--ink);font-weight:600}
+  .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .pill.ok{background:rgba(13,148,136,.12);color:#0f766e}
+  .pill.warn{background:rgba(217,119,6,.12);color:#92400e}
+  .plan-total{
+    margin-top:14px;font-size:13.5px;color:var(--ink-2);line-height:1.6;
+    background:rgba(13,148,136,.06);border:1px solid rgba(20,184,166,.25);
+    border-radius:11px;padding:12px 16px;
+  }
+  .plan-total strong{color:var(--ink)}
+
+  /* экран преподавателя */
+  .group{display:grid;gap:13px}
+  .stud{display:grid;grid-template-columns:130px 1fr auto;gap:14px;align-items:center}
+  .stud .n{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .bar{height:9px;border-radius:99px;background:#edf3f1;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2dd4bf,#0d9488)}
+  .stud .v{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+  @media (max-width:760px){
+    .sim{grid-template-columns:1fr}
+    .sim-steps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+    .sim-reads{grid-template-columns:1fr}
+    .sim-btn{padding:12px 22px}
+    .stud{grid-template-columns:96px 1fr auto;gap:10px}
+    .mock-url{font-size:11px}
+    .mock-tag{display:none}
+  }
+
   /* ============ инвесторам (тёмная) ============ */
   .dark{
     background:
@@ -424,6 +534,7 @@
         <li><a href="#problem">Проблема</a></li>
         <li><a href="#about">Автор</a></li>
         <li><a href="#solution">Решение</a></li>
+        <li><a href="#mockups">Макеты</a></li>
         <li><a href="#how">Как это работает</a></li>
         <li><a href="#investors">Инвесторам</a></li>
         <li><a href="#contact">Контакт</a></li>
@@ -651,6 +762,140 @@
         <h3>Журнал экспериментов</h3>
         <p>Каждый шаг, наблюдение и результат записываются автоматически. Данные не потеряются в бумажном блокноте.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= МАКЕТЫ ИНТЕРФЕЙСА ================= -->
+<section id="mockups" class="tint">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как это будет выглядеть</span>
+      <h2>Макеты ключевых экранов</h2>
+      <p class="section-sub">
+        Дизайн-концепт, не готовый продукт: первая версия по плану выходит в Q1 2027.
+        Первый макет кликабельный — попробуйте нажать «Далее».
+      </p>
+    </div>
+
+    <div class="mockups">
+
+      <!-- экран 1: симулятор -->
+      <div class="mock reveal">
+        <div class="mock-bar">
+          <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mock-url">invirtuo.app · практикум «Bradford»</span>
+          <span class="mock-tag">шаг 3 из 7</span>
+        </div>
+        <div class="mock-body">
+          <div class="sim">
+            <div class="sim-steps" aria-hidden="true">
+              <span class="s done">Приготовить буфер</span>
+              <span class="s done">Развести стандарт BSA</span>
+              <span class="s now">Внести реагент Б</span>
+              <span class="s">Инкубация, 10 мин</span>
+              <span class="s">Измерение при 595 нм</span>
+              <span class="s">Построить калибровку</span>
+              <span class="s">Журнал: выводы</span>
+            </div>
+            <div class="sim-main">
+              <div class="sim-stage">
+                <svg class="sim-svg" viewBox="0 0 340 158" aria-hidden="true">
+                  <rect x="40" y="112" width="260" height="12" rx="5" fill="#dce9e6"/>
+                  <rect x="40" y="124" width="260" height="6" rx="3" fill="#d0e0dc"/>
+                  <g stroke="#a9cdc7" stroke-width="2" fill="rgba(255,255,255,.75)">
+                    <rect x="57" y="38" width="26" height="74" rx="9"/>
+                    <rect x="112" y="38" width="26" height="74" rx="9"/>
+                    <rect x="227" y="38" width="26" height="74" rx="9"/>
+                    <rect x="282" y="38" width="26" height="74" rx="9"/>
+                  </g>
+                  <g fill="#14b8a6" opacity=".45">
+                    <rect x="59" y="78" width="22" height="32" rx="8"/>
+                    <rect x="114" y="84" width="22" height="26" rx="8"/>
+                    <rect x="229" y="80" width="22" height="30" rx="8"/>
+                    <rect x="284" y="88" width="22" height="22" rx="8"/>
+                  </g>
+                  <!-- активная пробирка №3 -->
+                  <rect x="167" y="38" width="26" height="74" rx="9" fill="rgba(255,255,255,.9)" stroke="#0d9488" stroke-width="3"/>
+                  <rect x="169" y="76" width="22" height="34" rx="8" fill="#2dd4bf" opacity=".6"/>
+                  <!-- пипетка над пробиркой -->
+                  <rect x="173" y="6" width="14" height="24" rx="4" fill="#0e7490"/>
+                  <path d="M176 30 h8 v8 c0 5 -8 5 -8 0 z" fill="#155e75"/>
+                  <circle cx="177" cy="46" r="4" fill="#2dd4bf"/>
+                  <g font-family="Inter,Arial,sans-serif" font-size="11" text-anchor="middle">
+                    <text x="70" y="146" fill="#8aa39b">№1</text>
+                    <text x="125" y="146" fill="#8aa39b">№2</text>
+                    <text x="180" y="146" fill="#0f766e" font-weight="700">№3</text>
+                    <text x="240" y="146" fill="#8aa39b">№4</text>
+                    <text x="295" y="146" fill="#8aa39b">№5</text>
+                  </g>
+                </svg>
+                <span class="sim-hint">Внесите 200 мкл реагента Б в пробирку №3</span>
+              </div>
+              <div class="sim-reads">
+                <div class="read">
+                  <span>Поглощение · 595 нм</span>
+                  <strong>0.42</strong>
+                </div>
+                <div class="read">
+                  <span>Расход на серию</span>
+                  <strong>буфер 12 мл · BSA 1.2 мг · краситель 9.6 мл</strong>
+                </div>
+                <button class="sim-btn" type="button">Далее: инкубация</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- экран 2: планировщик -->
+      <div class="mock reveal" style="--d:.08s">
+        <div class="mock-bar">
+          <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mock-url">invirtuo.app · расчёт серии «Bradford», 12 проб</span>
+          <span class="mock-tag ok">расчёт готов</span>
+        </div>
+        <div class="mock-body">
+          <table class="plan">
+            <thead>
+              <tr><th>Реагент</th><th>Нужно</th><th>На полке</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Фосфатный буфер</td><td>50 мл</td><td>120 мл</td><td><span class="pill ok">хватает</span></td></tr>
+              <tr><td>Стандарт BSA</td><td>2 мг</td><td>5 мг</td><td><span class="pill ok">хватает</span></td></tr>
+              <tr><td>Краситель Кумасси</td><td>10 мл</td><td>4 мл</td><td><span class="pill warn">не хватает</span></td></tr>
+            </tbody>
+          </table>
+          <div class="plan-total">
+            <strong>Итог расчёта:</strong> докупить краситель (~800 ₽) — или есть риск потерять
+            всю серию реагентов на ~3 200 ₽. Планировщик показывает это до входа в лабораторию,
+            а не после испорченного эксперимента.
+          </div>
+        </div>
+      </div>
+
+      <!-- экран 3: панель преподавателя -->
+      <div class="mock reveal" style="--d:.16s">
+        <div class="mock-bar">
+          <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mock-url">invirtuo.app · группа БХ-31, панель преподавателя</span>
+          <span class="mock-tag ok">готовность 82%</span>
+        </div>
+        <div class="mock-body">
+          <div class="group">
+            <div class="stud"><span class="n">Аня К.</span><span class="bar"><i style="width:82%"></i></span><span class="v">1 ошибка</span></div>
+            <div class="stud"><span class="n">Лена М.</span><span class="bar"><i style="width:64%"></i></span><span class="v">3 ошибки</span></div>
+            <div class="stud"><span class="n">Игорь П.</span><span class="bar"><i style="width:100%"></i></span><span class="v">без ошибок</span></div>
+            <div class="stud"><span class="n">Марина С.</span><span class="bar"><i style="width:74%"></i></span><span class="v">2 ошибки</span></div>
+          </div>
+          <div class="plan-total">
+            <strong>Ожидаемый результат пилота:</strong> после виртуальных репетиций группа входит
+            в реальную лабораторию с готовностью 80%+ — преподаватель заранее видит, кого
+            подпустить к живым реагентам, а кому нужна ещё одна репетиция.
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -909,6 +1154,44 @@
       });
     }, {threshold:.35});
     io2.observe(stats);
+  }
+
+  /* мини-демо в макете симулятора: кнопка «Далее» */
+  var simStepsEls = document.querySelectorAll('.sim-steps .s');
+  var simBtn = document.querySelector('.sim-btn');
+  var simTag = document.querySelector('.mock-tag');
+  var simHint = document.querySelector('.sim-hint');
+  var simRead = document.querySelector('.sim-reads .read strong');
+  var simHints = [
+    'Внесите 200 мкл реагента Б в пробирку №3',
+    'Поставьте штатив в термостат на 10 минут',
+    'Измерьте поглощение при 595 нм',
+    'Постройте калибровочную кривую по 5 точкам',
+    'Запишите выводы в журнал эксперимента'
+  ];
+  var simNext = ['инкубация', 'измерение', 'калибровка', 'журнал'];
+  if (simBtn && simStepsEls.length === 7){
+    var simCur = 2;
+    function simRender(){
+      simTag.textContent = 'шаг ' + (simCur + 1) + ' из 7';
+      simHint.textContent = simHints[simCur - 2];
+      simBtn.textContent = simCur === 6 ? 'Начать заново' : 'Далее: ' + simNext[simCur - 2];
+    }
+    simBtn.addEventListener('click', function(){
+      if (simCur === 6){
+        for (var i = 2; i <= 6; i++) simStepsEls[i].className = 's';
+        simCur = 2;
+        if (simRead) simRead.textContent = '0.42';
+      } else {
+        simStepsEls[simCur].className = 's done';
+        simCur++;
+        simStepsEls[simCur].className = 's now';
+        if (simCur === 4 && simRead){
+          simRead.textContent = (0.35 + Math.random() * 0.2).toFixed(2);
+        }
+      }
+      simRender();
+    });
   }
 
   /* колба: взболтать по клику */
