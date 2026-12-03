@@ -380,18 +380,18 @@
   }
   .sim-cursor{position:absolute;inset:0;pointer-events:none}
   .sim-finger{
-    position:absolute;top:-7px;left:5px;width:26px;height:26px;
+    position:absolute;top:2px;left:12px;width:26px;height:26px;
     animation:taptap 1.5s ease-in-out infinite;
     filter:drop-shadow(0 3px 6px rgba(14,27,44,.35));
   }
-  .sim-finger svg{width:100%;height:100%;display:block;transform:rotate(180deg)}
+  .sim-finger svg{width:100%;height:100%;display:block}
   .sim-ripple{
-    position:absolute;top:12px;left:11px;width:14px;height:14px;border-radius:50%;
+    position:absolute;top:-1px;left:11px;width:14px;height:14px;border-radius:50%;
     border:2.5px solid rgba(13,148,136,.65);
     animation:ripple 1.5s ease-out infinite;
   }
   @keyframes ripple{0%{transform:scale(.3);opacity:0}25%{opacity:.9}100%{transform:scale(2.2);opacity:0}}
-  @keyframes taptap{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  @keyframes taptap{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
   .cal-ring{transform-box:fill-box;transform-origin:center}
   .sim-g.on .cal-ring{animation:calRing 1.8s ease-out infinite}
   @keyframes calRing{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.6);opacity:0}}
