@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маша — In Virtuo · Виртуальная лаборатория для биохимиков</title>
+<meta name="description" content="Маша — студент и разработчик. In Virtuo — виртуальная лаборатория для биохимиков: репетируйте эксперименты и планируйте реагенты до входа в реальную лабораторию.">
+<meta property="og:title" content="Маша — In Virtuo · Виртуальная лаборатория для биохимиков">
+<meta property="og:description" content="Ошибки в виртуале бесплатны. В реальной лаборатории — уже нет.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1118">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M26 6h12v14l14 30a6 6 0 0 1-5 9H17a6 6 0 0 1-5-9l14-30z' fill='%230d9488'/%3E%3Crect x='21' y='40' width='22' height='9' rx='4' fill='%235eead4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ базовые стили ============ */
+  :root{
+    --ink:#0e1b2c;
+    --ink-2:#33465a;
+    --muted:#5f7183;
+    --bg:#fbfdfd;
+    --bg-2:#f1f7f5;
+    --line:#e1ebea;
+    --teal:#0d9488;
+    --teal-2:#14b8a6;
+    --teal-3:#2dd4bf;
+    --dark:#0a1118;
+    --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    --font-head:'Manrope','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-head);line-height:1.15;color:var(--ink)}
+  p{margin:0 0 1em}
+  ::selection{background:rgba(20,184,166,.25)}
+  a:focus-visible,button:focus-visible,.flask:focus-visible{outline:2px solid var(--teal-2);outline-offset:3px;border-radius:6px}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ============ шапка ============ */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .3s ease,box-shadow .3s ease;
+  }
+  .site-header.scrolled{
+    background:rgba(10,17,24,.86);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(148,163,184,.16);
+  }
+  .header-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand-logo{
+    width:36px;height:36px;border-radius:11px;flex:0 0 36px;
+    background:linear-gradient(135deg,#14b8a6,#0e7490);
+    display:grid;place-items:center;box-shadow:0 6px 18px rgba(13,148,136,.4);
+  }
+  .brand-logo svg{width:20px;height:20px;color:#f0fdfa}
+  .brand-name{font-family:var(--font-head);font-weight:800;font-size:17px;color:#f0fdfa;line-height:1.1}
+  .brand-name small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:#8ba3b0;letter-spacing:.04em}
+  .nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+  .nav-links a{color:#c3d0dc;text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:#5eead4}
+  .nav-cta{
+    padding:9px 18px;border-radius:11px;text-decoration:none;
+    background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.4);
+    color:#99f6e4;font-weight:600;font-size:14px;transition:background .2s;
+  }
+  .nav-cta:hover{background:rgba(45,212,191,.24)}
+  .nav-toggle{
+    display:none;flex-direction:column;justify-content:center;gap:5px;
+    width:42px;height:42px;padding:9px;border-radius:10px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.25);cursor:pointer;
+  }
+  .nav-toggle span{display:block;height:2px;border-radius:2px;background:#c3d0dc;transition:transform .25s,opacity .25s}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ============ кнопки ============ */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 24px;border-radius:12px;
+    font-family:var(--font-head);font-weight:700;font-size:15px;
+    text-decoration:none;border:none;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{width:17px;height:17px}
+  .btn-primary{
+    background:linear-gradient(135deg,#14b8a6,#0d9488);
+    color:#03201d;box-shadow:0 10px 26px rgba(13,148,136,.38);
+  }
+  .btn-primary:hover{box-shadow:0 14px 32px rgba(13,148,136,.5)}
+  .btn-ghost{border:1.5px solid rgba(94,234,212,.45);color:#ccfbf1}
+  .btn-ghost:hover{background:rgba(45,212,191,.12)}
+  .btn-light{background:#fff;color:#0f5e59;box-shadow:0 10px 30px rgba(2,44,41,.35)}
+  .btn-outline-w{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+
+  /* ============ секции ============ */
+  section{padding:100px 0;scroll-margin-top:76px}
+  .tint{background:var(--bg-2)}
+  .section-head{max-width:720px;margin-bottom:46px}
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:12px;
+  }
+  h2{font-size:clamp(1.75rem,3.6vw,2.5rem);font-weight:800;margin:0 0 14px}
+  .section-sub{color:var(--muted);font-size:1.05rem;max-width:640px}
+
+  /* ============ герой ============ */
+  .hero{
+    position:relative;overflow:hidden;color:#dbe7ea;
+    padding:150px 0 100px;
+    background:
+      radial-gradient(1100px 560px at 72% -12%,rgba(20,184,166,.2),transparent 60%),
+      linear-gradient(160deg,#0a1118 0%,#0a1f1e 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(94,234,212,.13) 1px,transparent 1px);
+    background-size:30px 30px;
+    -webkit-mask-image:radial-gradient(720px 480px at 60% 30%,rgba(0,0,0,.9),transparent 75%);
+    mask-image:radial-gradient(720px 480px at 60% 30%,rgba(0,0,0,.9),transparent 75%);
+  }
+  .hero-inner{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+    max-width:1080px;margin:0 auto;padding:0 24px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 15px;border-radius:999px;font-size:13px;letter-spacing:.02em;
+    border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.08);color:#99f6e4;
+  }
+  .badge::before{
+    content:"";width:8px;height:8px;border-radius:50%;flex:0 0 8px;
+    background:#2dd4bf;box-shadow:0 0 12px #2dd4bf;animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{
+    font-size:clamp(2.3rem,5.4vw,3.7rem);font-weight:800;color:#f8fafc;
+    margin:22px 0 18px;letter-spacing:-.01em;
+  }
+  .grad{
+    background:linear-gradient(92deg,#5eead4,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-lead{color:#a7b8c5;font-size:1.08rem;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-note{margin-top:26px;font-size:13px;color:#64818d}
+
+  /* колба */
+  .flask-col{position:relative;display:grid;justify-items:center}
+  .flask-wrap{display:grid;justify-items:center;position:relative}
+  .flask{
+    width:min(330px,86%);height:auto;cursor:pointer;
+    filter:drop-shadow(0 20px 44px rgba(13,148,136,.28));
+  }
+  .flask-hint{margin-top:10px;font-size:12.5px;color:#64818d;letter-spacing:.02em}
+  .liquid-g{animation:sway 6s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+  .b{opacity:0;animation:rise 3s linear infinite}
+  @keyframes rise{
+    0%{transform:translateY(0);opacity:0}
+    12%{opacity:.95}
+    82%{opacity:.5}
+    100%{transform:translateY(-58px);opacity:0}
+  }
+  .burst{animation:burstUp 1s ease-out forwards}
+  @keyframes burstUp{
+    0%{transform:translateY(0);opacity:0}
+    15%{opacity:1}
+    100%{transform:translateY(-92px);opacity:0}
+  }
+  /* плавающие подписи вокруг колбы */
+  .chip-float{
+    position:absolute;z-index:2;
+    padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+    font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace;
+    background:rgba(13,148,136,.16);border:1px solid rgba(45,212,191,.35);color:#99f6e4;
+    animation:floaty 7s ease-in-out infinite;white-space:nowrap;
+  }
+  .cf1{top:2%;right:12%}
+  .cf2{top:38%;right:-2%;animation-delay:1.6s;animation-duration:8.5s}
+  .cf3{bottom:14%;right:22%;animation-delay:3s;animation-duration:9s}
+  .cf4{top:22%;left:-3%;animation-delay:.8s;animation-duration:8s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  /* молекулы */
+  .molecule{position:absolute;pointer-events:none;animation:floaty 9s ease-in-out infinite}
+  .m1{top:14%;left:6%;width:110px;animation-duration:10s}
+  .m2{top:22%;right:5%;width:76px;animation-duration:12s;animation-delay:2s}
+  .m3{bottom:14%;left:40%;width:64px;animation-duration:8s;animation-delay:4s}
+
+  /* ============ карточки проблем ============ */
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(14,27,44,.08);border-color:rgba(20,184,166,.4)}
+  .card .ic{
+    width:46px;height:46px;border-radius:13px;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(20,184,166,.16),rgba(14,116,144,.12));
+    display:grid;place-items:center;color:var(--teal);
+  }
+  .card .ic svg{width:22px;height:22px}
+  .card h3{font-size:1.06rem;font-weight:700;margin:0 0 8px}
+  .card p{color:var(--muted);font-size:.94rem;line-height:1.6;margin:0}
+
+  /* цитата */
+  .quote{
+    margin-top:38px;padding:30px 34px;
+    border-left:4px solid var(--teal-2);border-radius:0 18px 18px 0;
+    background:linear-gradient(90deg,rgba(20,184,166,.08),rgba(20,184,166,0) 70%);
+  }
+  .quote blockquote{margin:0;font-family:var(--font-head);font-weight:600;font-size:1.12rem;line-height:1.55;color:var(--ink)}
+  .quote-author{display:flex;align-items:center;gap:13px;margin-top:18px}
+  .quote-author .ava{
+    width:42px;height:42px;border-radius:50%;flex:0 0 42px;
+    background:linear-gradient(135deg,#14b8a6,#0e7490);
+    display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:17px;
+  }
+  .quote-author .who{font-size:.9rem;color:var(--muted)}
+  .quote-author .who strong{color:var(--ink);font-size:.95rem}
+
+  /* ============ обо мне ============ */
+  .about-grid{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start}
+  .avatar{
+    width:140px;height:140px;border-radius:50%;
+    background:linear-gradient(135deg,#14b8a6,#0e7490);
+    display:grid;place-items:center;position:relative;
+    box-shadow:0 18px 40px rgba(13,148,136,.35);
+  }
+  .avatar::after{
+    content:"";position:absolute;inset:-7px;border-radius:50%;
+    border:2px dashed rgba(13,148,136,.4);
+  }
+  .avatar span{font-family:var(--font-head);font-weight:800;font-size:56px;color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;max-width:190px}
+  .chip{
+    padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;
+  }
+  .about-text p{color:var(--ink-2);font-size:1.02rem;max-width:640px}
+  .about-text p:last-child{margin-bottom:0}
+
+  /* ============ фичи ============ */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+
+  /* ============ как работает ============ */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;
+    position:relative;transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(14,27,44,.08)}
+  .step-num{
+    font-family:var(--font-head);font-size:2.5rem;font-weight:800;line-height:1;
+    background:linear-gradient(135deg,#0d9488,#0891b2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .step h3{font-size:1.08rem;margin:14px 0 8px}
+  .step p{color:var(--muted);font-size:.94rem;margin:0}
+
+  /* ============ инвесторам (тёмная) ============ */
+  .dark{
+    background:
+      radial-gradient(900px 480px at 85% 0%,rgba(20,184,166,.14),transparent 60%),
+      linear-gradient(165deg,#0a1118,#0b1a1c);
+    color:#dbe7ea;
+  }
+  .dark .eyebrow{color:var(--teal-3)}
+  .dark h2{color:#f4f9fa}
+  .dark .section-sub{color:#9db1bb}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:46px 0 10px}
+  .stat{
+    background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.18);
+    border-radius:18px;padding:28px 26px;
+  }
+  .stat .num{
+    font-family:var(--font-head);font-size:2.9rem;font-weight:800;line-height:1.05;
+    color:#5eead4;display:block;
+  }
+  .stat .lbl{display:block;margin-top:10px;color:#9db1bb;font-size:.92rem;line-height:1.55}
+  .sub-head{
+    font-family:var(--font-head);font-weight:700;font-size:1.25rem;color:#f4f9fa;
+    margin:52px 0 20px;
+  }
+  .model{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .model .row{
+    display:flex;gap:16px;align-items:flex-start;
+    background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.18);
+    border-radius:16px;padding:22px;
+  }
+  .model .ic{
+    flex:0 0 44px;height:44px;border-radius:12px;
+    background:rgba(45,212,191,.12);display:grid;place-items:center;color:#5eead4;
+  }
+  .model .ic svg{width:21px;height:21px}
+  .model h3{font-size:1rem;margin:0 0 6px;color:#eef6f8}
+  .model p{color:#9db1bb;font-size:.9rem;margin:0;line-height:1.55}
+  .why{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .why .w{
+    display:flex;gap:10px;align-items:center;padding:11px 16px;border-radius:999px;
+    border:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.03);
+    color:#c6d5dd;font-size:13.5px;
+  }
+  .why svg{width:16px;height:16px;color:#5eead4;flex:0 0 16px}
+  .timeline{position:relative;margin-top:34px;padding-left:26px;display:grid;gap:22px;max-width:640px}
+  .timeline::before{
+    content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,rgba(45,212,191,.55),rgba(45,212,191,.08));
+  }
+  .tl-item{position:relative}
+  .tl-item::before{
+    content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;
+    background:#14b8a6;box-shadow:0 0 0 5px rgba(20,184,166,.18);
+  }
+  .tl-q{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5eead4}
+  .tl-item h3{margin:5px 0 4px;font-size:1.02rem;color:#eef6f8}
+  .tl-item p{margin:0;color:#9db1bb;font-size:.9rem;line-height:1.55}
+
+  /* ============ призыв к действию ============ */
+  .cta{
+    position:relative;overflow:hidden;text-align:center;
+    background:linear-gradient(120deg,#115e59,#0d9488 55%,#0e7490);
+    color:#f0fdfa;
+  }
+  .cta .wm{
+    position:absolute;right:-70px;bottom:-50px;width:360px;opacity:.1;
+    transform:rotate(10deg);pointer-events:none;
+  }
+  .cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+  .cta h2{color:#fff}
+  .cta .eyebrow{color:#b6fff2}
+  .cta p{color:rgba(240,253,250,.85);font-size:1.05rem;margin:0 auto 34px;max-width:560px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .contact-links{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px;
+    list-style:none;padding:0;
+  }
+  .contact-links a{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    color:#fff;text-decoration:none;transition:background .2s;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,.22)}
+  .contact-links svg{width:15px;height:15px}
+
+  /* ============ подвал ============ */
+  footer{background:var(--dark);color:#8aa0ad;padding:36px 0;font-size:14px}
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .footer-brand{display:flex;align-items:center;gap:10px;color:#dbe7ea;font-family:var(--font-head);font-weight:700}
+  .footer-brand svg{width:18px;height:18px;color:#5eead4}
+  .footer-joke{font-size:12.5px;color:#5f7183;width:100%;margin-top:6px}
+
+  /* ============ появление при скролле ============ */
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  html.js .reveal.on{opacity:1;transform:none}
+
+  /* ============ адаптив ============ */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;padding-top:0}
+    .flask-col{order:2}
+    .hero{padding:130px 0 90px}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .chips{max-width:none}
+    .nav-links{
+      position:fixed;top:66px;left:0;right:0;display:none;
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:rgba(10,17,24,.97);padding:18px 24px 24px;
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 4px;font-size:16px}
+    .nav-toggle{display:flex}
+    .nav-cta{display:none}
+    section{padding:80px 0}
+  }
+  @media (max-width:560px){
+    .cf2,.cf4,.m2{display:none}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .quote{padding:24px 22px}
+    .cta-actions .btn{width:100%;justify-content:center}
+  }
+
+  /* уважение к настройкам пользователя */
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Наверх">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+      </span>
+      <span class="brand-name">In&nbsp;Virtuo<small>проект Маши</small></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <ul class="nav-links">
+        <li><a href="#problem">Проблема</a></li>
+        <li><a href="#about">Автор</a></li>
+        <li><a href="#solution">Решение</a></li>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="#investors">Инвесторам</a></li>
+        <li><a href="#contact">Контакт</a></li>
+        <li><a class="nav-cta" href="#contact">Обсудить проект</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= ГЕРОЙ ================= -->
+<section class="hero" id="top">
+  <!-- декоративные молекулы -->
+  <div class="molecule m1" aria-hidden="true">
+    <svg viewBox="0 0 110 90"><g stroke="rgba(45,212,191,.4)" stroke-width="1.5"><line x1="55" y1="45" x2="22" y2="20"/><line x1="55" y1="45" x2="88" y2="20"/><line x1="55" y1="45" x2="38" y2="78"/><line x1="55" y1="45" x2="72" y2="78"/></g><g fill="rgba(94,234,212,.4)"><circle cx="55" cy="45" r="11"/><circle cx="22" cy="20" r="6"/><circle cx="88" cy="20" r="6"/><circle cx="38" cy="78" r="5"/><circle cx="72" cy="78" r="5"/></g></svg>
+  </div>
+  <div class="molecule m2" aria-hidden="true">
+    <svg viewBox="0 0 110 90"><g stroke="rgba(45,212,191,.35)" stroke-width="1.5"><line x1="55" y1="45" x2="22" y2="20"/><line x1="55" y1="45" x2="88" y2="20"/><line x1="55" y1="45" x2="38" y2="78"/><line x1="55" y1="45" x2="72" y2="78"/></g><g fill="rgba(94,234,212,.32)"><circle cx="55" cy="45" r="11"/><circle cx="22" cy="20" r="6"/><circle cx="88" cy="20" r="6"/><circle cx="38" cy="78" r="5"/><circle cx="72" cy="78" r="5"/></g></svg>
+  </div>
+  <div class="molecule m3" aria-hidden="true">
+    <svg viewBox="0 0 110 90"><g stroke="rgba(45,212,191,.35)" stroke-width="1.5"><line x1="55" y1="45" x2="22" y2="20"/><line x1="55" y1="45" x2="88" y2="20"/><line x1="55" y1="45" x2="38" y2="78"/><line x1="55" y1="45" x2="72" y2="78"/></g><g fill="rgba(94,234,212,.32)"><circle cx="55" cy="45" r="11"/><circle cx="22" cy="20" r="6"/><circle cx="88" cy="20" r="6"/><circle cx="38" cy="78" r="5"/><circle cx="72" cy="78" r="5"/></g></svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="badge">Питч-страница проекта · In&nbsp;Virtuo</span>
+      <h1><span class="grad">Виртуальная лаборатория</span> для биохимиков</h1>
+      <p class="hero-lead">
+        Репетируйте эксперименты, планируйте протоколы и считайте расход реагентов —
+        до того, как откроете шкаф с последним флаконом.
+        Ошибки в виртуале бесплатны. В реальной лаборатории — уже нет.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#problem">В чём проблема
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact">Написать Маше</a>
+      </div>
+      <p class="hero-note">Ищу seed-инвестиции и вузы-партнёры для первого пилота.</p>
+    </div>
+
+    <div class="flask-col">
+      <div class="flask-wrap">
+        <span class="chip-float cf1">λ = 280 нм</span>
+        <span class="chip-float cf2">pH 7.4</span>
+        <span class="chip-float cf3">37 °C</span>
+        <span class="chip-float cf4">500 мкл</span>
+        <svg class="flask" viewBox="0 0 220 250" role="button" tabindex="0" aria-label="Колба с реактивом — нажмите, чтобы взболтать">
+          <defs>
+            <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2dd4bf" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#0f766e" stop-opacity=".95"/>
+            </linearGradient>
+            <clipPath id="flaskClip">
+              <path d="M84 16 h52 v64 l54 126 a15 15 0 0 1 -14 20 H44 a15 15 0 0 1 -14 -20 l54 -126 z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="110" cy="140" rx="105" ry="95" fill="rgba(45,212,191,.07)"/>
+          <path d="M84 16 h52 v64 l54 126 a15 15 0 0 1 -14 20 H44 a15 15 0 0 1 -14 -20 l54 -126 z" fill="rgba(204,254,242,.05)" stroke="rgba(153,246,228,.65)" stroke-width="3"/>
+          <g clip-path="url(#flaskClip)">
+            <g class="liquid-g">
+              <rect x="10" y="158" width="200" height="80" fill="url(#liq)"/>
+              <rect x="10" y="158" width="200" height="5" fill="#99f6e4" opacity=".85"/>
+            </g>
+            <circle class="b" cx="72" cy="220" r="4" fill="#ccfbf1" style="animation-duration:3.1s;animation-delay:.1s"/>
+            <circle class="b" cx="96" cy="224" r="3" fill="#99f6e4" style="animation-duration:2.6s;animation-delay:.9s"/>
+            <circle class="b" cx="118" cy="218" r="5" fill="#ccfbf1" style="animation-duration:3.5s;animation-delay:.5s"/>
+            <circle class="b" cx="140" cy="222" r="3.5" fill="#99f6e4" style="animation-duration:2.9s;animation-delay:1.3s"/>
+            <circle class="b" cx="86" cy="222" r="2.5" fill="#ccfbf1" style="animation-duration:2.4s;animation-delay:1.7s"/>
+            <circle class="b" cx="110" cy="220" r="4" fill="#ccfbf1" style="animation-duration:3.3s;animation-delay:2.1s"/>
+            <circle class="b" cx="128" cy="216" r="2.5" fill="#99f6e4" style="animation-duration:2.7s;animation-delay:.3s"/>
+            <g id="burst"></g>
+          </g>
+          <g stroke="rgba(153,246,228,.55)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="95" y1="118" x2="107" y2="118"/>
+            <line x1="89" y1="138" x2="104" y2="138"/>
+          </g>
+          <line x1="92" y1="22" x2="92" y2="70" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="flask-hint">нажмите на колбу — реактив взболтнётся</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПРОБЛЕМА ================= -->
+<section id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Проблема</span>
+      <h2>Наука упирается не в идеи, а в логистику</h2>
+      <p class="section-sub">Знакомая ситуация любой учебной и небольшой исследовательской лаборатории:</p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M9 10h6"/></svg>
+        </span>
+        <h3>Реагенты — дефицит</h3>
+        <p>Даже дешёвые компоненты и посуда не закупаются руководством, а эксперименты проводить необходимо. Часы уходят на поиск «у кого бы занять», вместо самих исследований.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+        </span>
+        <h3>Некому проводить опыты</h3>
+        <p>Добровольцев для проб найти почти невозможно. Основательница проекта каждую неделю берёт кровь у себя из пальчика — потому что больше не у кого.</p>
+      </div>
+      <div class="card reveal" style="--d:.16s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 20h16a2 2 0 0 0 1.73-2Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </span>
+        <h3>Ошибки стоят слишком дорого</h3>
+        <p>Один неверный шаг протокола — и прощай: неделя работы, дефицитный реагент и половина бюджета. Права на ошибку реальная лаборатория не предусматривает.</p>
+      </div>
+      <div class="card reveal" style="--d:.24s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+        </span>
+        <h3>Студенты учатся на дефиците</h3>
+        <p>Практика стоит дорого — поэтому её сокращают. В итоге выпускник впервые держит пипетку уже на первом месте работы.</p>
+      </div>
+    </div>
+
+    <div class="quote reveal">
+      <blockquote>
+        В какой-то момент я поняла: если не могу изменить систему закупок — я изменю саму лабораторию.
+        Кровь из пальчика — это мило ровно до второго года аспирантуры.
+      </blockquote>
+      <div class="quote-author">
+        <span class="ava" aria-hidden="true">М</span>
+        <span class="who"><strong>Маша</strong> · основательница In&nbsp;Virtuo, автор этой странной еженедельной традиции</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОБО МНЕ ================= -->
+<section id="about" class="tint">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-side reveal">
+        <div class="avatar" aria-hidden="true"><span>М</span></div>
+        <div class="chips">
+          <span class="chip">Студент</span>
+          <span class="chip">Разработчик</span>
+          <span class="chip">Биохимия</span>
+          <span class="chip">MedTech</span>
+          <span class="chip">Симуляторы</span>
+        </div>
+      </div>
+      <div class="about-text reveal" style="--d:.12s">
+        <span class="eyebrow">Автор проекта</span>
+        <h2>Привет, я Маша</h2>
+        <p>
+          Я студент и разработчик инструментов, которые облегчают жизнь медикам и биохимикам:
+          от скриптов, которые сами заполняют журналы, до сервисов, экономящих время целых отделений.
+        </p>
+        <p>
+          In&nbsp;Virtuo родился не из маркетингового отчёта, а из личного опыта: я знаю,
+          каково это — искать реагенты по чатам всего факультета и брать кровь у самой себя,
+          потому что эксперимент ждать не может.
+        </p>
+        <p>
+          Уверена: наука не должна останавливаться из-за того, что кто-то забыл заказать буфер.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЕШЕНИЕ ================= -->
+<section id="solution">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Решение</span>
+      <h2>In&nbsp;Virtuo — лаборатория, которая всегда под рукой</h2>
+      <p class="section-sub">
+        Виртуальная лаборатория прямо в браузере: полный цикл эксперимента — от составления
+        протокола до журнала результатов — с настоящей логикой процессов и нулевым расходом реагентов.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        </span>
+        <h3>Симулятор экспериментов</h3>
+        <p>Пошаговое выполнение протокола: пипетки, центрифуга, спектрофотометр. Каждое действие влияет на результат — как в реальной лаборатории, только безболезненно.</p>
+      </div>
+      <div class="card reveal" style="--d:.07s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+        </span>
+        <h3>Планировщик протоколов</h3>
+        <p>Соберите схему эксперимента заранее — платформа рассчитает расход реагентов, время и точки контроля. Узкие места подсветятся до того, как съедят неделю.</p>
+      </div>
+      <div class="card reveal" style="--d:.14s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+        </span>
+        <h3>Виртуальные образцы</h3>
+        <p>Модели сывороток и биоматериалов с настраиваемыми параметрами. Никаких волонтёров и никаких пальчиков по пятницам.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <h3>Библиотека методик</h3>
+        <p>Проверенные протоколы: Bradford, ELISA, хроматография. Протокол можно «форкнуть» и адаптировать под те реагенты, что реально есть на полке.</p>
+      </div>
+      <div class="card reveal" style="--d:.07s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </span>
+        <h3>Тренажёр для студентов</h3>
+        <p>Практика без расхода материалов: ошибаться можно, полезно и бесплатно. Преподаватель видит прогресс всей группы в одной панели.</p>
+      </div>
+      <div class="card reveal" style="--d:.14s">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        </span>
+        <h3>Журнал экспериментов</h3>
+        <p>Каждый шаг, наблюдение и результат записываются автоматически. Данные не потеряются в бумажном блокноте под колбой с остывшим кофе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+<section id="how" class="tint">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как это работает</span>
+      <h2>От протокола до результата — без потерь</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Соберите протокол</h3>
+        <p>Выберите методику, реагенты и оборудование из библиотеки — или импортируйте свой протокол.</p>
+      </div>
+      <div class="step reveal" style="--d:.1s">
+        <span class="step-num">02</span>
+        <h3>Отрепетируйте в виртуале</h3>
+        <p>Проведите эксперимент целиком. Платформа подсветит ошибки, посчитает расход и предложит оптимизации.</p>
+      </div>
+      <div class="step reveal" style="--d:.2s">
+        <span class="step-num">03</span>
+        <h3>Идите в реальную лабораторию</h3>
+        <p>С готовым расчётом реагентов и уверенностью в каждом шаге. Один заход — один результат.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ДЛЯ ИНВЕСТОРОВ ================= -->
+<section id="investors" class="dark">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Для инвесторов</span>
+      <h2>Экономика, которую легко посчитать</h2>
+      <p class="section-sub">
+        Виртуальный практикум стоит в разы дешевле реального и продаётся туда,
+        где уже болит: в учебные и исследовательские лаборатории.
+      </p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="num" data-target="5" data-prefix="×">×5</span>
+        <span class="lbl">целевое снижение расхода реагентов на этапе подготовки и обучения</span>
+      </div>
+      <div class="stat">
+        <span class="num" data-target="80" data-suffix="%">80%</span>
+        <span class="lbl">шагов типичного протокола можно отрепетировать виртуально до входа в лабораторию</span>
+      </div>
+      <div class="stat">
+        <span class="num" data-target="0" data-suffix=" мл">0 мл</span>
+        <span class="lbl">крови из пальчика основательницы уйдёт на отладку методик после запуска</span>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Модель монетизации</h3>
+    <div class="model reveal">
+      <div class="row">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+        </span>
+        <div>
+          <h3>Вузы и колледжи</h3>
+          <p>Годовая подписка на виртуальные практикумы — дешевле закупки реагентов на поток групп.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        </span>
+        <div>
+          <h3>Лаборатории и НИИ</h3>
+          <p>Планировщик протоколов: меньше расхода дефицитных реагентов, меньше испорченных серий.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </span>
+        <div>
+          <h3>Фармкомпании</h3>
+          <p>Кастомные симуляции и онбординг сотрудников без риска для оборудования и образцов.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Почему сейчас</h3>
+    <div class="why reveal">
+      <span class="w">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        3D в браузере стало дешёвым: WebGL и WebGPU — без установки софта
+      </span>
+      <span class="w">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+        обучение в медицине переехало онлайн — а практикум остался в 2007-м
+      </span>
+      <span class="w">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        поколение студентов выросло на симуляторах — им не нужно объяснять, зачем
+      </span>
+    </div>
+
+    <h3 class="sub-head reveal">Дорожная карта</h3>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="tl-q">Q1 2027 · MVP</span>
+        <h3>Симулятор базовых методик</h3>
+        <p>Пипетирование, титрование, спектрофотометрия — ядро движка в браузере.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-q">Q2 2027 · Пилот</span>
+        <h3>Первый контракт с кафедрой биохимии</h3>
+        <p>200+ студентов на платформе, первые метрики обучения и экономии реагентов.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-q">Q3 2027 · Библиотека</span>
+        <h3>Открытая библиотека протоколов</h3>
+        <p>Планировщик реагентов, редактор методик, сообщество авторов.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-q">Q4 2027 · Монетизация</span>
+        <h3>B2B-подписка и интеграции</h3>
+        <p>Подключение к LMS вузов, первые платные годовые контракты.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТ ================= -->
+<!-- ✏️ ЗАМЕНИТЕ ссылки и адреса ниже на свои настоящие контакты -->
+<section id="contact" class="cta">
+  <svg class="wm" viewBox="0 0 220 250" aria-hidden="true">
+    <path d="M84 16 h52 v64 l54 126 a15 15 0 0 1 -14 20 H44 a15 15 0 0 1 -14 -20 l54 -126 z" fill="#ffffff"/>
+    <rect x="10" y="158" width="200" height="80" fill="#ffffff" opacity=".55"/>
+  </svg>
+  <div class="container">
+    <div class="cta-inner">
+      <span class="eyebrow reveal">Контакт</span>
+      <h2 class="reveal">Обсудим виртуальную лабораторию?</h2>
+      <p class="reveal" style="--d:.1s">
+        Ищу seed-инвестиции и вузы-партнёры для первого пилота.
+        Пишите — отвечаю быстро, обычно между замесами буфера.
+      </p>
+      <div class="cta-actions reveal" style="--d:.18s">
+        <a class="btn btn-light" href="mailto:masha@example.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Написать Маше
+        </a>
+        <a class="btn btn-outline-w" href="https://t.me/username" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          Telegram
+        </a>
+      </div>
+      <ul class="contact-links reveal" style="--d:.26s">
+        <li><a href="mailto:masha@example.com">masha@example.com</a></li>
+        <li><a href="https://t.me/username" target="_blank" rel="noopener">@username</a></li>
+        <li>
+          <a href="https://github.com/username" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 5v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            github.com/username
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        In&nbsp;Virtuo · проект Маши
+      </span>
+      <span>© <span id="year">2026</span> Маша. Сделано с любовью к медикам и уважением ко всем, кто берёт кровь у себя из пальчика.</span>
+    </div>
+    <p class="footer-joke">Ни одна капля крови при вёрстке этой страницы не пострадала.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* год в подвале */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* шапка при скролле */
+  var header = document.querySelector('.site-header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* мобильное меню */
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.querySelector('.nav-links');
+  if (toggle && links){
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function(e){
+      if (e.target.closest('a')){
+        links.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* появление блоков при скролле */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('on'); });
+  }
+
+  /* анимированные счётчики */
+  var easeOut = function(t){ return 1 - Math.pow(1 - t, 3); };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stats = document.querySelector('.stats');
+  if (stats && 'IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        io2.unobserve(en.target);
+        stats.querySelectorAll('.num').forEach(function(n){
+          var target = parseFloat(n.dataset.target || '0') || 0;
+          var prefix = n.dataset.prefix || '';
+          var suffix = n.dataset.suffix || '';
+          var final = prefix + target + suffix;
+          if (reduceMotion || target === 0){ n.textContent = final; return; }
+          var started = null, dur = 1200;
+          var step = function(now){
+            if (started === null) started = now;
+            var p = Math.min(1, (now - started) / dur);
+            n.textContent = prefix + Math.round(target * easeOut(p)) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+            else n.textContent = final;
+          };
+          requestAnimationFrame(step);
+        });
+      });
+    }, {threshold:.35});
+    io2.observe(stats);
+  }
+
+  /* колба: взболтать по клику */
+  var flask = document.querySelector('.flask');
+  var burst = document.getElementById('burst');
+  function shake(){
+    if (!flask || !burst) return;
+    for (var i = 0; i < 12; i++){
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', (58 + Math.random() * 104).toFixed(1));
+      c.setAttribute('cy', (214 + Math.random() * 10).toFixed(1));
+      c.setAttribute('r', (2 + Math.random() * 4.5).toFixed(1));
+      c.setAttribute('fill', Math.random() > .5 ? '#ccfbf1' : '#5eead4');
+      c.classList.add('burst');
+      c.style.animationDuration = (0.7 + Math.random() * 0.8).toFixed(2) + 's';
+      burst.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1700); })(c);
+    }
+  }
+  if (flask){
+    flask.addEventListener('click', shake);
+    flask.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); shake(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
