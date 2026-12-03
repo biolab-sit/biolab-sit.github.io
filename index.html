@@ -1013,32 +1013,32 @@
 
                   <!-- шаг 7: журнал -->
                   <g class="sim-g">
-                    <rect x="70" y="22" width="220" height="132" rx="12" fill="#fff" stroke="#cfe3df" stroke-width="2"/>
+                    <rect x="45" y="22" width="270" height="140" rx="12" fill="#fff" stroke="#cfe3df" stroke-width="2"/>
                     <text x="180" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0e1b2c" font-family="Inter,Arial,sans-serif">Журнал · практикум Bradford</text>
-                    <line x1="86" y1="52" x2="274" y2="52" stroke="#e1ebea" stroke-width="1.5"/>
+                    <line x1="61" y1="52" x2="299" y2="52" stroke="#e1ebea" stroke-width="1.5"/>
                     <g class="anim-row" font-family="Inter,Arial,sans-serif" font-size="10" fill="#8aa39b">
-                      <text x="92" y="66">проба</text>
-                      <text x="176" y="66">поглощение</text>
-                      <text x="246" y="66">результат</text>
+                      <text x="63" y="66">проба</text>
+                      <text x="140" y="66">поглощение</text>
+                      <text x="232" y="66">результат</text>
                     </g>
                     <g class="anim-row anim-r2" font-family="Inter,Arial,sans-serif" font-size="12" fill="#33465a">
-                      <text x="92" y="86" font-weight="600" fill="#0e1b2c">№3</text>
-                      <text id="simJ1" x="176" y="86">0.42</text>
-                      <text id="simJ2" x="246" y="86">4.2 мкг</text>
+                      <text x="63" y="86" font-weight="600" fill="#0e1b2c">№3</text>
+                      <text id="simJ1" x="140" y="86">0.42</text>
+                      <text id="simJ2" x="232" y="86">4.2 мкг</text>
                     </g>
                     <g class="anim-row anim-r3" font-family="Inter,Arial,sans-serif" font-size="12" fill="#33465a">
-                      <text x="92" y="106" font-weight="600" fill="#0e1b2c">№4</text>
-                      <text x="176" y="106">0.38</text>
-                      <text x="246" y="106">3.8 мкг</text>
+                      <text x="63" y="106" font-weight="600" fill="#0e1b2c">№4</text>
+                      <text x="140" y="106">0.38</text>
+                      <text x="232" y="106">3.8 мкг</text>
                     </g>
                     <g class="anim-row anim-r4" font-family="Inter,Arial,sans-serif" font-size="12" fill="#33465a">
-                      <text x="92" y="126" font-weight="600" fill="#0e1b2c">№5</text>
-                      <text x="176" y="126">0.47</text>
-                      <text x="246" y="126">4.7 мкг</text>
+                      <text x="63" y="126" font-weight="600" fill="#0e1b2c">№5</text>
+                      <text x="140" y="126">0.47</text>
+                      <text x="232" y="126">4.7 мкг</text>
                     </g>
-                    <line x1="86" y1="134" x2="274" y2="134" stroke="#e1ebea" stroke-width="1.5"/>
+                    <line x1="61" y1="134" x2="299" y2="134" stroke="#e1ebea" stroke-width="1.5"/>
                     <g class="anim-row anim-r5">
-                      <text id="simJ3" x="92" y="150" font-size="12.5" font-weight="700" fill="#0f766e" font-family="Inter,Arial,sans-serif">вывод: белок в пробе — 4.2 мкг/мл</text>
+                      <text id="simJ3" x="63" y="150" font-size="12" font-weight="700" fill="#0f766e" font-family="Inter,Arial,sans-serif">вывод: белок — 4.2 мкг/мл</text>
                     </g>
                   </g>
                 </svg>
@@ -1053,7 +1053,7 @@
                   <span>Расход на серию</span>
                   <strong>буфер 12 мл · BSA 1.2 мг · краситель 9.6 мл</strong>
                 </div>
-                <button class="sim-btn pulse" type="button"><span class="sim-finger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.2l3.7-3.7 2.2 5 2.7-1.2-2.2-5h5.2z" fill="#0e1b2c" stroke="#fff" stroke-width="1.3"/></svg></span>Далее →</button>
+                <button class="sim-btn pulse" type="button"><span class="sim-finger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.2l3.7-3.7 2.2 5 2.7-1.2-2.2-5h5.2z" fill="#0e1b2c" stroke="#fff" stroke-width="1.3"/></svg></span><span class="sim-label">Далее →</span></button>
               </div>
             </div>
           </div>
@@ -1377,6 +1377,7 @@
   var simJ1 = document.getElementById('simJ1');
   var simJ2 = document.getElementById('simJ2');
   var simJ3 = document.getElementById('simJ3');
+  var simLabel = document.querySelector('.sim-label');
   var simHints = [
     'Приготовьте фосфатный буфер, pH 7.4',
     'Разведите стандарт BSA в 5 пробирках',
@@ -1411,7 +1412,7 @@
     function simRender(){
       simTag.textContent = 'шаг ' + (simCur + 1) + ' из 7';
       simHint.textContent = simHints[simCur];
-      simBtn.textContent = simCur === 6 ? 'Начать заново' : 'Далее →';
+      simLabel.textContent = simCur === 6 ? 'Начать заново' : 'Далее →';
       for (var i = 0; i < simG.length; i++) simG[i].classList.toggle('on', i === simCur);
     }
     simBtn.addEventListener('click', function(){
@@ -1427,7 +1428,7 @@
         simSetRead('—');
         if (simJ1) simJ1.textContent = '0.42';
         if (simJ2) simJ2.textContent = '4.2 мкг';
-        if (simJ3) simJ3.textContent = 'вывод: белок в пробе — 4.2 мкг/мл';
+        if (simJ3) simJ3.textContent = 'вывод: белок — 4.2 мкг/мл';
       } else {
         simStepsEls[simCur].className = 's done';
         simCur++;
@@ -1438,7 +1439,7 @@
           simSetRead(v);
           if (simJ1) simJ1.textContent = v;
           if (simJ2) simJ2.textContent = (v * 10).toFixed(1) + ' мкг';
-          if (simJ3) simJ3.textContent = 'вывод: белок в пробе — ' + (v * 10).toFixed(1) + ' мкг/мл';
+          if (simJ3) simJ3.textContent = 'вывод: белок — ' + (v * 10).toFixed(1) + ' мкг/мл';
         }
       }
       simRender();
