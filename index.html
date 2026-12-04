@@ -232,7 +232,9 @@
     width:42px;height:42px;border-radius:50%;flex:0 0 42px;
     background:linear-gradient(135deg,#14b8a6,#0e7490);
     display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:17px;
+    overflow:hidden;
   }
+  .quote-author .ava img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%;display:block}
   .quote-author .who{font-size:.9rem;color:var(--muted)}
   .quote-author .who strong{color:var(--ink);font-size:.95rem}
 
@@ -243,7 +245,9 @@
     background:linear-gradient(135deg,#14b8a6,#0e7490);
     display:grid;place-items:center;position:relative;
     box-shadow:0 18px 40px rgba(13,148,136,.35);
+    overflow:hidden;
   }
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%;display:block}
   .avatar::after{
     content:"";position:absolute;inset:-7px;border-radius:50%;
     border:2px dashed rgba(13,148,136,.4);
@@ -735,7 +739,7 @@
         Материал для проб пока один: мой собственный палец. Хочу, чтобы это было временно.
       </blockquote>
       <div class="quote-author">
-        <span class="ava" aria-hidden="true">М</span>
+        <span class="ava"><img src="masha.jpg" alt=""></span>
         <span class="who"><strong>Маша</strong> · основательница In&nbsp;Virtuo</span>
       </div>
     </div>
@@ -747,7 +751,7 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-side reveal">
-        <div class="avatar" aria-hidden="true"><span>М</span></div>
+        <div class="avatar"><img src="masha.jpg" alt="Маша — основательница In&nbsp;Virtuo"></div>
         <div class="chips">
           <span class="chip">Студент</span>
           <span class="chip">Разработчик</span>
