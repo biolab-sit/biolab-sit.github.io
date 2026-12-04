@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apsny Golf &amp; Country Club — первое гольф-поле Абхазии</title>
-<meta name="description" content="Apsny Golf & Country Club — инвестиционный проект: первый гольф-клуб Абхазии. Раунд Фазы 0 — 250 млн ₽, открытая смета, выручка с 7-го месяца: бар, банкеты, академия.">
+<meta name="description" content="Apsny Golf & Country Club — инвестиционный проект: первый гольф-клуб Абхазии. Первый раунд — 250 млн ₽, открытая смета, выручка с 7-го месяца: бар, банкеты, школа гольфа.">
 <meta property="og:title" content="Apsny Golf & Country Club — первое гольф-поле Абхазии">
-<meta property="og:description" content="250 млн ₽ на Фазу 0. Смета открыта построчно, земля — вклад основателя. Не хайп: инфраструктура, которая служит поколениям.">
+<meta property="og:description" content="250 млн ₽ на первую фазу. Смета открыта построчно, земля — вклад основателя. Не хайп: инфраструктура, которая служит поколениям.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0e2b1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2b1c'/%3E%3Cpath d='M30 46 V18' stroke='%23e7cd87' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M30 18 L46 24 L30 30 Z' fill='%23c9a54c'/%3E%3Cellipse cx='30' cy='47' rx='9' ry='3.5' fill='%23071a10'/%3E%3C/svg%3E">
@@ -324,10 +324,11 @@
   .cash-chart{
     background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px 16px;
     box-shadow:0 14px 32px rgba(30,44,32,.07);
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
   }
   .cash-chart h3{font-size:1rem;margin:0 0 4px}
   .cash-chart .cap{font-size:.85rem;color:var(--muted);margin:0 0 18px}
-  .bars-svg{width:100%;height:auto}
+  .bars-svg{width:100%;min-width:430px;height:auto}
   .bar{
     fill:url(#barGold);
     transform-box:fill-box;transform-origin:50% 100%;
@@ -508,12 +509,32 @@
   }
   @media (max-width:560px){
     .cf2,.cf4{display:none}
+    .hero{padding:118px 0 72px}
     .hero-actions .btn{width:100%;justify-content:center}
     .quote{padding:24px 22px}
-    .cash-row{flex-direction:column;gap:12px}
+    .cash-row{flex-direction:column;gap:12px;padding:18px 16px}
+    .model .row{padding:18px 16px}
     .cta-actions .btn{width:100%;justify-content:center}
-    .cost-wrap{padding:18px 14px}
-    .cost td{padding:8px 6px;font-size:12.5px}
+    section{padding:64px 0}
+    .section-head{margin-bottom:32px}
+    .chip-float{font-size:11px;padding:5px 10px}
+    .hole-chip{top:10%;font-size:12px}
+    .timeline{margin-top:36px}
+    /* смета: таблица → пары «статья — сумма» */
+    .cost th{display:none}
+    .cost tr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .cost td{display:block;width:auto;border-bottom:none;padding:0;font-size:13px}
+    .cost td:first-child{color:#e6e3cd;font-weight:600}
+    .cost tr.reserve{border-bottom:1px solid rgba(201,165,76,.25)}
+    .cost tr.total{border-top:1px solid rgba(201,165,76,.4);border-bottom:none;margin-top:6px;padding-top:10px}
+    .cost tr.total td{border-top:none;padding-top:0;font-size:14.5px}
+    /* риски: таблица → карточки */
+    .risks{font-size:.9rem}
+    .risks th{display:none}
+    .risks tr{display:block;border-bottom:1px solid rgba(255,255,255,.08);padding:2px 0 14px}
+    .risks tr:last-child{border-bottom:none}
+    .risks td{display:block;width:100%;border-bottom:none;padding:4px 0}
+    .risks td:first-child{padding-top:10px}
   }
 
   /* уважение к настройкам пользователя */
@@ -543,6 +564,7 @@
         <li><a href="#phases">Проект</a></li>
         <li><a href="#cash">Выручка</a></li>
         <li><a href="#investors">Инвесторам</a></li>
+        <li><a href="#contact">Контакт</a></li>
         <li><a class="nav-cta" href="#contact">Обсудить раунд</a></li>
       </ul>
     </nav>
@@ -556,12 +578,12 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="badge">Инвестиционный проект · Фаза 0 · 2027</span>
+      <span class="badge">Инвестиционный проект · Фаза 1 · 2027</span>
       <h1>Первое гольф-поле в <span class="grad">Стране Души</span></h1>
       <p class="hero-lead">
         Apsny Golf &amp; Country Club — гольф-клуб, которого в Абхазии ещё нет.
         Никакого хайпа: земля, открытая смета и поэтапный план.
-        Пока поле взрослеет, зарабатывать начинают бар, банкеты и академия.
+        Пока газоны зреют, деньги приносят бар, банкеты и школа гольфа.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#investors">Смета и раунд
@@ -569,7 +591,7 @@
         </a>
         <a class="btn btn-ghost" href="#contact">Написать Маше</a>
       </div>
-      <p class="hero-note">Раунд Фазы 0 — <strong>250 млн ₽</strong>. Земля — вклад основателя и в раунд не входит.</p>
+      <p class="hero-note">Раунд первой фазы — <strong>250 млн ₽</strong>. Земля — вклад основателя и в раунд не входит.</p>
     </div>
 
     <div class="scene-col">
@@ -577,7 +599,7 @@
         <span class="chip-float cf1">1-е поле в Абхазии</span>
         <span class="chip-float cf2">Аҧсны — Страна души</span>
         <span class="chip-float cf3">кэш с 7-го месяца</span>
-        <span class="chip-float cf4">250 млн ₽ · Фаза 0</span>
+        <span class="chip-float cf4">250 млн ₽ · Фаза 1</span>
         <span class="hole-chip" aria-hidden="true">В лунку!</span>
         <svg class="scene" viewBox="0 0 460 340" role="button" tabindex="0" aria-label="Гольф-сцена: нажмите на мяч — он полетит в лунку">
           <!-- солнце -->
@@ -659,7 +681,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </span>
         <h3>Пляж кормит 4 месяца</h3>
-        <p>Экономика сезона — июнь–сентябрь. Гольф в субтропиках играют 10 месяцев, крытая академия работает круглый год. Это инфраструктура, которая продаёт межсезонье.</p>
+        <p>Экономика сезона — июнь–сентябрь. Гольф в субтропиках играют 10 месяцев, крытая школа работает круглый год. Это инфраструктура, которая продаёт межсезонье.</p>
       </div>
     </div>
 
@@ -723,30 +745,31 @@
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Проект</span>
-      <h2>Три фазы и два стоп-крана</h2>
+      <h2>Сначала маленький клуб, потом большое поле</h2>
       <p class="section-sub">
-        Каждый следующий этап открывается метриками предыдущего, а не планом на бумаге.
-        В любой момент под риском — только деньги текущей фазы.
+        Мы не просим денег на самое дорогое. Первая фаза за 250 млн ₽ зарабатывает сама
+        и проверяет спрос. Каждая следующая получает деньги только после результата
+        предыдущей — в любой момент под риском стоит одна фаза, а не весь проект.
       </p>
     </div>
     <div class="steps">
       <div class="step reveal">
         <span class="step-num">01</span>
-        <span class="phase-meta">Фаза 0 · 2027–2028 · 250 млн ₽</span>
-        <h3>Академия, рейндж и парк</h3>
-        <p>Драйвинг-рейндж на 12 бэев, академия с двумя тренерами, парк par-3 и footgolf, павильон с баром и банкетным залом. ~25 рабочих мест. Задача — не прибыль, а доказанный спрос и актив дороже вложенного.</p>
+        <span class="phase-meta">Фаза 1 · 2027–2028 · 250 млн ₽</span>
+        <h3>Маленький клуб: школа и площадка</h3>
+        <p>Тренировочная площадка на 12 мест (4 крытых) — новички учатся бить по мячу. Школа гольфа с двумя тренерами, короткое поле на 9 лунок, футбол-гольф, павильон с баром и банкетным залом. ~25 рабочих мест. Задача — не прибыль, а доказанный спрос и актив дороже вложенного.</p>
       </div>
       <div class="step reveal" style="--d:.1s">
         <span class="step-num">02</span>
-        <span class="phase-meta">Фаза 1 · 2029–2030 · 450–600 млн ₽</span>
+        <span class="phase-meta">Фаза 2 · 2029–2030 · 450–600 млн ₽</span>
         <h3>Полное поле на 9 лунок</h3>
-        <p>Грин-фии, абонементы, полноценный клубхаус. Расширение стартует только если Фаза 0 показала загрузку — деньги не идут в землю до доказанного спроса.</p>
+        <p>Плата за игру, абонементы, большой клубхаус. Строится только после того, как первая фаза показала загрузку.</p>
       </div>
       <div class="step reveal" style="--d:.2s">
         <span class="step-num">03</span>
-        <span class="phase-meta">Фаза 2 · 2031+ · 1,2–1,6 млрд ₽</span>
-        <h3>18 лунок и виллы у поля</h3>
-        <p>Чемпионское поле и посёлок при нём: 25–35 участков с видом на фервеи. Продажа девелопмента — основной источник прибыли всего проекта.</p>
+        <span class="phase-meta">Фаза 3 · 2031+ · 1,2–1,6 млрд ₽</span>
+        <h3>Большое поле и виллы</h3>
+        <p>Чемпионское поле на 18 лунок и посёлок при нём: 25–35 участков с видом на поле. Продажа участков — главный источник прибыли всего проекта.</p>
       </div>
     </div>
 
@@ -754,7 +777,7 @@
       <div class="tl-item">
         <span class="tl-q">2027 · Раунд и стройка</span>
         <h3>Закрытие 250 млн ₽</h3>
-        <p>Права на участок оформляются до первого транша. Первыми строятся павильон, кухня и рейндж.</p>
+        <p>Права на участок оформляются до первого транша. Первыми строятся павильон, кухня и тренировочная площадка.</p>
       </div>
       <div class="tl-item">
         <span class="tl-q">Конец 2027 · Первый кэш</span>
@@ -764,12 +787,12 @@
       <div class="tl-item">
         <span class="tl-q">Апрель 2028 · Первый сезон</span>
         <h3>Открытие комплекса</h3>
-        <p>Парк par-3, footgolf, академия и рейндж работают целиком.</p>
+        <p>Короткое поле, футбол-гольф, школа и тренировочная площадка работают целиком.</p>
       </div>
       <div class="tl-item">
         <span class="tl-q">2028–2029 · Данные</span>
-        <h3>Решение по Фазе 1</h3>
-        <p>Загрузка, чеки, спрос на банкеты — судьба расширения решается по числам сезона.</p>
+        <h3>Решение о полном поле</h3>
+        <p>Загрузка, средний чек, спрос на банкеты — по числам сезона решаем, строить ли полноценное поле.</p>
       </div>
       <div class="tl-item">
         <span class="tl-q">2031+ · Поле и виллы</span>
@@ -815,7 +838,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg>
         </span>
         <div>
-          <h3>Footgolf вместо ожидания</h3>
+          <h3>Футбол-гольф вместо ожидания</h3>
           <p>Футбол-гольф на больших газонах парка: массовому туристу не нужны клюшки и уроки — нужен весёлый час за 600–800 ₽. И столик в баре после.</p>
         </div>
       </div>
@@ -825,7 +848,7 @@
         </span>
         <div>
           <h3>Симулятор зимой</h3>
-          <p>Крытые бэи и гольф-симулятор в павильоне: выручка 12 месяцев в году и корпоративные турниры в межсезонье.</p>
+          <p>Крытые места и гольф-симулятор в павильоне: выручка 12 месяцев в году и корпоративные турниры в межсезонье.</p>
         </div>
       </div>
       <div class="cash-row reveal" style="--d:.24s">
@@ -886,9 +909,9 @@
     </div>
 
     <p class="cash-note reveal" style="margin-top:24px">
-      <strong>Почему мы начинаем с еды и напитков:</strong> в клубах по миру F&amp;B нередко
-      приносит до половины выручки. Мы не делаем вид, что это побочный бизнес — с первого
-      дня это отдельный центр прибыли с фуд-костом 30–35%.
+      <strong>Почему мы начинаем с еды и напитков:</strong> в клубах по миру еда и напитки
+      нередко приносят до половины выручки. Мы не делаем вид, что это побочный бизнес — с первого
+      дня это отдельный центр прибыли, где продукты стоят лишь 30–35% от цены в меню.
     </p>
   </div>
 </section>
@@ -898,7 +921,7 @@
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Инвесторам</span>
-      <h2>Раунд Фазы 0 — 250 млн ₽</h2>
+      <h2>Первый раунд — 250 млн ₽</h2>
       <p class="section-sub">
         Смета открыта построчно. Деньги идут в землю, газоны и здания —
         в то, что останется стоять в любом сценарии.
@@ -908,7 +931,7 @@
     <div class="stats reveal">
       <div class="stat dark">
         <span class="num">250</span>
-        <span class="lbl">млн ₽ — раунд Фазы 0: смета 218 млн плюс резерв 32 млн</span>
+        <span class="lbl">млн ₽ — первый раунд: смета 218 млн плюс резерв 32 млн</span>
       </div>
       <div class="stat dark">
         <span class="num">7</span>
@@ -916,15 +939,15 @@
       </div>
       <div class="stat dark">
         <span class="num">50–55</span>
-        <span class="lbl">млн ₽ в год — выручка Фазы 0 к третьему сезону</span>
+        <span class="lbl">млн ₽ в год — выручка первой фазы к третьему сезону</span>
       </div>
       <div class="stat dark">
         <span class="num">25 → 90</span>
-        <span class="lbl">рабочих мест — от Фазы 0 до полного поля, две трети местные</span>
+        <span class="lbl">рабочих мест — от первой фазы до полного поля, две трети — местные</span>
       </div>
     </div>
 
-    <h3 class="sub-head reveal">Смета Фазы 0, млн ₽</h3>
+    <h3 class="sub-head reveal">Смета первой фазы, млн ₽</h3>
     <div class="cost-wrap reveal">
       <table class="cost">
         <thead>
@@ -933,13 +956,13 @@
         <tbody>
           <tr><td>Проектирование и гольф-дизайн</td><td>8</td></tr>
           <tr><td>Земляные работы и дренаж площадки</td><td>32</td></tr>
-          <tr><td>Парк par-3 (9 лунок) и footgolf-маршрут</td><td>40</td></tr>
-          <tr><td>Драйвинг-рейндж, 12 бэев (4 крытых)</td><td>26</td></tr>
+          <tr><td>Короткое поле на 9 лунок и футбол-гольф</td><td>40</td></tr>
+          <tr><td>Тренировочная площадка: 12 мест, 4 крытых</td><td>26</td></tr>
           <tr><td>Полив: две скважины, насосная, спринклеры</td><td>16</td></tr>
           <tr><td>Клубный павильон 350 м²: бар, банкетный зал, терраса</td><td>34</td></tr>
           <tr><td>Банкетная кухня и оборудование, в том числе кейтеринг</td><td>12</td></tr>
           <tr><td>Газонная и садовая техника</td><td>18</td></tr>
-          <tr><td>Инвентарь, мячи, гольф-симулятор</td><td>12</td></tr>
+          <tr><td>Клюшки, мячи, гольф-симулятор</td><td>12</td></tr>
           <tr><td>Электроснабжение и резервный генератор</td><td>8</td></tr>
           <tr><td>Дороги, парковка, ограждение, озеленение</td><td>12</td></tr>
           <tr class="reserve"><td>Резерв на непредвиденное, ~15%</td><td>32</td></tr>
@@ -965,7 +988,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
         </span>
         <div>
-          <h3>Академия и симулятор <span class="rev">10</span></h3>
+          <h3>Школа гольфа и симулятор <span class="rev">10</span></h3>
           <p>Уроки, детские группы, абонементы, корпоративные тренинги. Зима — крытый симулятор.</p>
         </div>
       </div>
@@ -974,8 +997,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
         </span>
         <div>
-          <h3>Рейндж и прокат <span class="rev">9</span></h3>
-          <p>Корзины мячей, прокат клюшек, крытые бэи в непогоду.</p>
+          <h3>Тренировочная площадка и прокат <span class="rev">9</span></h3>
+          <p>Корзины мячей, прокат клюшек, крытые места в непогоду.</p>
         </div>
       </div>
       <div class="row">
@@ -983,14 +1006,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20V4"/><path d="M11 4l8 3-8 3z"/><ellipse cx="11" cy="20.5" rx="3.5" ry="1.4"/></svg>
         </span>
         <div>
-          <h3>Парк par-3 и footgolf <span class="rev">9</span></h3>
-          <p>Грин-фии короткого поля и футбол-гольф для туристов — вход в гольф за 600–1200 ₽.</p>
+          <h3>Короткое поле и футбол-гольф <span class="rev">9</span></h3>
+          <p>Плата за игру на коротком поле и футбол-гольф для туристов — вход в гольф за 600–1200 ₽.</p>
         </div>
       </div>
     </div>
     <p class="model-total reveal">
-      <strong>EBITDA Фазы 0:</strong> от −5 млн ₽ в первый сезон до <strong>+10–15 млн ₽</strong> к третьему.
-      Основная прибыль проекта — в Фазе 2: девелопмент участков у поля с маржой 40%+.
+      <strong>EBITDA первой фазы:</strong> от −5 млн ₽ в первый сезон до <strong>+10–15 млн ₽</strong> к третьему.
+      Основная прибыль — в третьей фазе: продажа участков у поля с маржой 40%+.
     </p>
 
     <h3 class="sub-head reveal">Как устроена сделка</h3>
@@ -1018,8 +1041,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </span>
         <div>
-          <h3>Стоп-кран в каждой фазе</h3>
-          <p>Каждая фаза — отдельное решение по метрикам предыдущей. Провал спроса останавливает проект на работающем активе, а не посреди стройки.</p>
+          <h3>В любой момент можно остановиться</h3>
+          <p>Каждая фаза получает деньги по цифрам предыдущей. Если спроса нет — проект останавливается на работающем клубе, а не посреди стройки.</p>
         </div>
       </div>
       <div class="row">
@@ -1027,7 +1050,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/><path d="m12 3 4 5-4 5"/><path d="m12 13-4 5 4 5"/></svg>
         </span>
         <div>
-          <h3>Резерв зашит в смету</h3>
+          <h3>Резерв заложен в смету</h3>
           <p>32 млн ₽ (~15%) на непредвиденное. Стройка в Абхазии без резерва — не стройка.</p>
         </div>
       </div>
@@ -1041,7 +1064,7 @@
       <tbody>
         <tr>
           <td>Гольф нишевый</td>
-          <td>Именно поэтому Фаза 0 стоит как один драйвинг-рейндж, а не как поле. Ответ на вопрос даёт один сезон за 250 млн, а не 1,5 млрд. При слабом спросе остаётся работающий спортивный объект, банкетная площадка и земля.</td>
+          <td>Именно поэтому первая фаза стоит как одна тренировочная площадка, а не как стадион: один сезон за 250 млн отвечает на вопрос, который иначе стоил бы 1,5 млрд. При слабом спросе остаются работающий клуб, банкетная площадка и земля.</td>
         </tr>
         <tr>
           <td>Политика и земля</td>
@@ -1053,7 +1076,7 @@
         </tr>
         <tr>
           <td>Сезонность</td>
-          <td>Банкетный зал, крытые бэи и симулятор — выручка 12 месяцев, а не 4. Зиму держат банкеты, кейтеринг и корпоративные турниры.</td>
+          <td>Банкетный зал, крытые места и симулятор — выручка 12 месяцев, а не 4. Зиму держат банкеты, кейтеринг и корпоративные турниры.</td>
         </tr>
         <tr>
           <td>Кадры</td>
